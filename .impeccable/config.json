@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "app/(home)/components/Skills.jsx"
+        ],
+        "createdAt": "2026-10-23T22:03:26.552Z",
+        "reason": "Incumbent design: Cloud & DevOps was already assigned purple (bgClass/iconClass) in the user's original config; the gradient entry only fixes bars that rendered white. User asked to keep the original UI."
+      }
+    ]
+  }
+}
