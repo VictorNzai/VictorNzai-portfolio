@@ -72,7 +72,7 @@ const ExperienceSection = () => {
                         </motion.div>
                     </div>
 
-                    <div className="max-w-4xl mx-auto">
+                    <div className="max-w-6xl mx-auto">
                         <motion.div
                             variants={containerAnimation}
                             className="space-y-8"

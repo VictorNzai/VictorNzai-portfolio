@@ -1,5 +1,5 @@
 "use client"
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { HiMenu, HiX } from 'react-icons/hi';
 import { Button } from '@/components/ui/button';
 import { config } from '@/config';
@@ -61,10 +61,10 @@ const Logo = ({ isMobile = false }) => (
                 whileTap={{ scale: 0.95 }}
             >
                 <Image
-                    src="/logo.png"
-                    width={2000}
-                    height={2000}
-                    alt='logo'
+                    src="/logo.svg"
+                    width={56}
+                    height={56}
+                    alt={`${config.developer.name} logo`}
                     className={`${isMobile ? 'w-10 h-10' : 'w-12 h-12 sm:w-14 sm:h-14'} rounded-full`}
                 />
             </motion.div>
@@ -110,10 +110,9 @@ const ContactButton = ({ isMobile = false, onLinkClick }) => (
         transition={{ delay: isMobile ? 0.5 : 0.4, duration: 0.5 }}
         onClick={onLinkClick}
     >
-        <Link href={"https://github.com/VictorNzai/VictorNzai-Portfolio"} target='_blank' className={isMobile ? 'w-full' : ''}>
+        <Link href={"/Victor-Musembi-Nzai-Resume.pdf"} target='_blank' className={isMobile ? 'w-full' : ''}>
             <Button className={`${isMobile ? 'w-full' : ''} rounded-2xl font-semibold bg-white text-gray-900 hover:bg-gray-200 text-sm sm:text-base px-4 sm:px-6 py-2 sm:py-3`}>
-                <span className="hidden sm:inline">Repo Inside!</span>
-                <span className="sm:hidden">Template</span>
+                Download CV
             </Button>
         </Link>
     </motion.div>
@@ -129,6 +128,14 @@ const Header = () => {
     const closeMobileMenu = () => {
         setIsMobileMenuOpen(false);
     };
+
+    // Esc closes the open mobile menu.
+    useEffect(() => {
+        if (!isMobileMenuOpen) return;
+        const onKeyDown = (e) => e.key === 'Escape' && setIsMobileMenuOpen(false);
+        document.addEventListener('keydown', onKeyDown);
+        return () => document.removeEventListener('keydown', onKeyDown);
+    }, [isMobileMenuOpen]);
 
     return (
         <>
@@ -149,7 +156,9 @@ const Header = () => {
                     <button
                         onClick={toggleMobileMenu}
                         className="md:hidden p-2 text-gray-300 hover:text-white transition-colors"
-                        aria-label="Toggle menu"
+                        aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+                        aria-expanded={isMobileMenuOpen}
+                        aria-controls="mobile-menu"
                     >
                         {isMobileMenuOpen ? (
                             <HiX className="w-6 h-6" />
@@ -176,6 +185,7 @@ const Header = () => {
                         
                         {/* Mobile Menu Panel */}
                         <motion.div
+                            id="mobile-menu"
                             initial={{ x: '100%' }}
                             animate={{ x: 0 }}
                             exit={{ x: '100%' }}

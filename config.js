@@ -1,5 +1,5 @@
-import { FaDiscord, FaGithub, FaMapPin } from "react-icons/fa";
-import { HiCode, HiCube, HiDatabase, HiMail, HiBriefcase } from "react-icons/hi";
+import { FaGithub, FaLinkedin, FaMapPin } from "react-icons/fa";
+import { HiCode, HiCube, HiDatabase, HiMail, HiBriefcase, HiChartBar } from "react-icons/hi";
 
 export const config = {
     developer: {
@@ -7,36 +7,56 @@ export const config = {
     },
     social: {
         github: "VictorNzai",
-        discord: "#"
+        linkedin: "https://www.linkedin.com/in/victor-musembi-nzai/",
     },
+    // Repos shown in "Open Source Projects", in this order. Mirrors the pins on github.com/VictorNzai;
+    // GitHub's public API can't read pins, so update this list when you change them.
+    githubRepos: [
+        "admobihq-cell/AdmobiHQ",
+        "VictorNzai/FoodShare-Nairobi",
+        "VictorNzai/Recipe-Website",
+        "VictorNzai/Victor_Nzai-ProfileCard",
+        "EthanBwibo/Software-Engineering-Project",
+        "VictorNzai/COVID-19-Global-Data-Tracker-Project",
+    ],
     NAV_ITEMS: [
         { href: '/projects', label: 'Projects' },
         { href: '/contact', label: 'Contact' }
     ],
-    recentTracks: true, // Enable/disable Spotify recent tracks
     projects: [
         {
             id: 1,
-            title: "Admobi — GPS-Verified Digital Advertising Network",
+            title: "Admobi — GPS-Verified Digital Advertising Platform",
             description:
-                "Jan 2026 – Present. A DOOH advertising platform for Nairobi, Mombasa, and Kisumu — placing verified ads on taxi tops and delivery bikes. Built campaign management workflows, dynamic content rendering, media upload, and reusable UI components. Set up GitHub Actions CI/CD in a Turborepo TypeScript monorepo.",
+                "April 2026 – Present. A DOOH advertising platform for Nairobi, Mombasa, and Kisumu, placing verified ads on taxi tops and delivery bikes. Grew a Turborepo TypeScript monorepo from a single marketing site into an 8-app platform (5 Next.js apps, 3 Expo apps, 9 shared packages), designed a versioned REST API (108 endpoints) with Zod contracts shared across web and mobile, built a 34-model Prisma/Postgres schema with multi-tenant data isolation, and set up CI/CD on GitHub Actions with Vitest/Playwright gates across Vercel and Expo/EAS.",
             image: "/projects/project-4.webp",
-            technologies: ["Next.js", "TypeScript", "TailwindCSS", "Turborepo", "GitHub Actions", "Framer Motion"],
+            technologies: ["Next.js", "Expo", "TypeScript", "Turborepo", "Prisma", "PostgreSQL", "Zod", "GitHub Actions"],
             github: null,
             demo: "https://admobihq.com/"
         },
         {
             id: 2,
+            title: "FinAccess 2024 Predictor — Financial Resilience Classification",
+            description:
+                "January 2026 – Present. An end-to-end multiclass classification pipeline forecasting financial trajectory (worsened, stayed the same, improved) for 19,745 Kenyan adults, from data curation through model deployment. Tuned XGBoost via 3-fold RandomizedSearchCV to a weighted F1 of 0.5310, outperforming Logistic Regression, Random Forest and LightGBM baselines, handled a 53.7% class imbalance, and used SHAP to show household resilience indicators predict financial decline better than raw income.",
+            image: "/projects/project-5.webp",
+            technologies: ["Python", "scikit-learn", "XGBoost", "LightGBM", "SHAP", "pandas"],
+            // ponytail: the CV links this project; add its URL here
+            github: null,
+            demo: null
+        },
+        {
+            id: 3,
             title: "FoodShare Nairobi — Food Donation Platform",
             description:
-                "Apr–Aug 2025. Web platform connecting food donors with verified charitable institutions in Nairobi. Led architecture for Donor/Charity/Admin roles, two-stage verification, a feedback/rating system, and an admin dashboard. Implemented bcrypt auth, email verification via Nodemailer, and Docker deployment.",
+                "April 2025 – August 2025. A web-based platform connecting food donors with verified charitable institutions in Nairobi. Led system architecture and core features: Donor, Charity and Admin roles, two-stage verification and an admin dashboard, with bcrypt password hashing, email verification and automated Nodemailer notifications.",
             image: "/projects/project-1.webp",
             technologies: ["Node.js", "Express", "Docker", "Nodemailer", "PostgreSQL", "Postman"],
             github: "https://github.com/VictorNzai/FoodShare-Nairobi",
             demo: "https://foodsharenairobi.netlify.app/"
         },
         {
-            id: 3,
+            id: 4,
             title: "CheapThrills — Travel Booking System",
             description:
                 "Apr–Aug 2024. Team-built web app for booking budget-friendly travel packages. Focused on UX and integrated the MPESA Daraja API so travelers could search, select, and pay without leaving the platform.",
@@ -46,7 +66,7 @@ export const config = {
             demo: "https://cheapthrillsse.vercel.app/"
         },
         {
-            id: 4,
+            id: 5,
             title: "Recipe Website - Restaurant Platform",
             description:
                 "A restaurant platform featuring digital menus, elegant UI, smooth navigation, and a modern food-themed experience for customers.",
@@ -68,7 +88,9 @@ export const config = {
                 { name: "React", level: "Advanced" },
                 { name: "TailwindCSS", level: "Expert" },
                 { name: "JavaScript", level: "Advanced" },
-                { name: "Framer Motion", level: "Intermediate" }
+                { name: "Framer Motion", level: "Intermediate" },
+                { name: "TypeScript", level: "Master" },
+                { name: "ShadCN", level: "Master" }
             ]
         },
         {
@@ -102,7 +124,7 @@ export const config = {
                 { name: "Figma", level: "Intermediate" }
             ]
         },
-        
+
     {
         title: "Cloud & DevOps",
         icon: <HiBriefcase />,
@@ -115,73 +137,105 @@ export const config = {
             { name: "Vercel", level: "Expert" },
             { name: "Cloudflare", level: "Intermediate" },
             { name: "CI/CD", level: "Advanced" },
-            { name: "GitHub Actions", level: "Intermediate" }
+            { name: "GitHub Actions", level: "Intermediate" },
+            { name: "Turborepo", level: "Master" }
         ]
     },
+        {
+            title: "Data Science",
+            icon: <HiChartBar />,
+            description: "Machine learning & analysis",
+            bgClass: "bg-pink-500/10",
+            iconClass: "text-pink-500",
+            skills: [
+                { name: "scikit-learn", level: "Master" },
+                { name: "XGBoost", level: "Master" },
+                { name: "LightGBM", level: "Master" },
+                { name: "SHAP", level: "Master" },
+                { name: "pandas", level: "Master" }
+            ]
+        },
     ],
     experiences: [
         {
-            position: "Frontend Engineering Lead",
-            company: "Syntahub",
-            period: "January 2026 - Present",
-            location: "Nairobi, Kenya (Remote)",
-            description:
-                "Owns the frontend across Syntahub's product suite — a fleet management system and Sazara, a multi-tenant POS platform. Builds the interfaces operators actually rely on daily across logistics and retail.",
-            responsibilities: [
-                "Architected reusable component systems for Sazara's multi-tenant POS, supporting dashboards and workflows across logistics and retail verticals",
-                "Integrated real-time GPS and map-based tracking into fleet modules, giving operators live vehicle visibility",
-                "Partnered with backend engineers to design and consume REST APIs, translating complex data models into intuitive UIs",
-                "Maintained code quality across multiple active product branches via PR reviews and cross-browser debugging"
-            ],
-            technologies: ["React", "Next.js", "TypeScript", "TailwindCSS", "REST APIs"],
-            links: [
-                { label: "LinkedIn", href: "https://www.linkedin.com/company/synthahub/" },
-                { label: "Sazara", href: "https://sazara.co.ke/" },
-                { label: "Sazara POS", href: "https://pos.sazara.co.ke/" },
-            ],
-        },
-        {
-            position: "Frontend Engineering Lead",
+            position: "Full Stack Engineer",
             company: "Foundly Inc",
             period: "June 2025 - Present",
             location: "New York, United States (Remote)",
             description:
-                "Building the trust infrastructure for a lost-and-found platform — from item reporting and claim flows to ML-powered match confidence scores.",
+                "Primary frontend engineer on a two-person founding engineering team, joining before the MVP to build the product surface of a lost-and-found platform for institutions. Authored roughly half of the code across three production Next.js apps (customer web app, admin console, marketing site) in a Turborepo monorepo.",
             responsibilities: [
-                "Translated design prototypes into modular, accessible, production-grade interfaces using Next.js, TypeScript, and ShadCN/UI",
-                "Built core platform features end-to-end: item submission, map views, match scores, and claim verification portals",
-                "Integrated AI/ML outputs from backend specialists into seamless user-facing experiences",
-                "Led frontend development of customer-facing and institutional dashboards with TailwindCSS and Supabase"
+                "Designed and shipped app-wide English and Spanish localisation: an English-keyed translation architecture with fallback, a language preference shared across subdomains, and automatic translation of toasts and validation messages. It is now the team's documented convention",
+                "Built the institution admin portal end to end, including tenant white-label branding with secure logo uploads, locations, agents, and team and role management, plus the internal admin console covering support ticketing, waitlist and application management, and analytics dashboards",
+                "Owned the claims review workflow, bulk CSV/XLSX import and export of lost items, the end-user reporting experience, and a role-based onboarding tour for four user types",
+                "Led frontend delivery of the pivot from campus lost-and-found to aviation property recovery: planned the sprint, documented backend gaps, wrote the QA checklist, and built the staff invitation, organisation hierarchy and role-assignment flows",
+                "Extended the backend where product work required it, including claims service changes and a scheduled job that notifies users before items are archived",
             ],
-            technologies: ["Next.js", "TypeScript", "TailwindCSS", "ShadCN/UI", "Firebase", "Supabase", "Node.js"],
+            technologies: ["Next.js", "TypeScript", "Turborepo", "TailwindCSS", "ShadCN/UI", "Supabase", "Node.js"],
             links: [
                 { label: "LinkedIn", href: "https://www.linkedin.com/company/foundlyhq/" },
                 { label: "Foundly", href: "https://foundlyhq.com/" },
             ],
         },
         {
-            position: "Software Engineering Extern",
-            company: "Jackal Tech Ltd",
-            period: "March 2025 - August 2025",
-            location: "New York, United States (Remote)",
+            position: "Front-End Developer",
+            company: "Sazara",
+            period: "January 2026 - September 2026",
+            location: "Nairobi, Kenya (Remote)",
             description:
-                "Led a 4–5 person engineering team building JackalCare — a digital health platform serving hospitals and patients in Rwanda.",
+                "Full-time frontend engineer across Sazara's two flagship products, FleetOS and the multi-tenant POS and inventory platform, and the team's informal go-to for frontend fundamentals and architecture questions.",
             responsibilities: [
-                "Architected a smart medical card system handling real-time patient records, insurance verification, and AI-powered health recommendations",
-                "Ran agile ceremonies: sprint planning, deployments, API design reviews, and cross-team coordination with leadership",
-                "Delivered full-stack features using React, TailwindCSS, Node.js, and MongoDB with secure auth and payment integration",
-                "Enforced code quality through structured reviews and hands-on mentorship of junior engineers"
+                "FleetOS: Principal author of the React and TypeScript web frontend, writing about half of the application and most of its test code, and taking it from a prototype with no automated tests to a tested, production-grade product",
+                "FleetOS: Built real-time fleet tracking on MapLibre GL, leading the move away from Google Maps and a later security upgrade for a known XSS vulnerability, with GPS telemetry streamed over authenticated WebSockets and a Live Ops dashboard with an activity feed",
+                "FleetOS: Engineered the routing layer on Google Routes and Places with traffic-aware timing and an OSRM fallback, and a multi-stop trip builder with validation, draft persistence and unit tests",
+                "FleetOS: Built the design system behind the Sazara Fleet rebrand (semantic colour tokens, dark mode, shared form components) and the marketing landing page, and set up frontend CI with linting and build checks on every pull request",
+                "FleetOS: Implemented JWT cookie authentication with token refresh across the Django middleware and the frontend, including WebSocket authentication",
+                "POS: Largest frontend contributor on a mature multi-tenant POS product with a large engineering team, creating close to half of the frontend files as the interface more than doubled in size over six months",
+                "POS: Built multi-branch support end to end: a new backend app with migrations and tests, branch scoping across sales, stock and reports, plan-based branch limits, audit logging, and the React interface",
+                "POS: Rebuilt procurement as a Kanban workflow as sole author, released behind a feature flag with a parity checklist against the legacy flow and backend notifications",
+                "POS: Created the frontend design system (tokens, component library, documentation page), introduced feature-based folder structure, and selected shared libraries including Radix UI, dnd-kit and sonner",
+                "POS: Migrated frontend authentication from bearer tokens to cookie sessions with CSRF protection across every API client, route guard and OAuth flow",
+                "POS: Delivered analytics dashboards on a widget registry, the audit log, settings and receipt designer, and the marketing site redesign with demo booking, supported by Lighthouse performance audits",
             ],
-            technologies: ["React", "TailwindCSS", "Node.js", "MongoDB", "Agile/Scrum"]
+            technologies: ["React", "TypeScript", "MapLibre GL", "WebSockets", "Django", "Radix UI", "dnd-kit"],
+            links: [
+                { label: "LinkedIn", href: "https://www.linkedin.com/company/synthahub/" },
+                { label: "Sazara", href: "https://sazara.co.ke/" },
+                { label: "FleetOS", href: "https://fleet.sazara.co.ke/" },
+                { label: "Sazara POS", href: "https://pos.sazara.co.ke/" },
+                { label: "Sazara Afya", href: "https://afya.sazara.co.ke/" },
+            ],
+        },
+        {
+            position: "Software Engineering Intern",
+            company: "Jackal Tech Ltd",
+            period: "May 2025 - August 2025",
+            location: "Kigali, Rwanda (Remote)",
+            description:
+                "Led cross-functional development teams building JackalCare, a comprehensive digital health platform serving hospitals and patients in Rwanda.",
+            responsibilities: [
+                "Architected and developed core platform features, including a smart medical card system for real-time patient records, insurance verification and AI-powered health recommendations",
+                "Delivered full-stack solutions using React, TailwindCSS, Node.js and MongoDB, integrating secure authentication and payment systems, and enforcing code quality through reviews and mentorship",
+            ],
+            technologies: ["React", "TailwindCSS", "Node.js", "MongoDB", "Agile/Scrum"],
+            links: [
+                { label: "Jackal Tech", href: "https://www.jackaltechltd.com/" },
+            ],
         },
     ],
     contactInfo: [
-     
+
         {
             icon: <FaGithub className="w-5 h-5" />,
             label: "GitHub",
             value: "@VictorNzai",
             link: `https://github.com/VictorNzai`
+        },
+        {
+            icon: <FaLinkedin className="w-5 h-5" />,
+            label: "LinkedIn",
+            value: "victor-musembi-nzai",
+            link: "https://www.linkedin.com/in/victor-musembi-nzai/"
         },
         {
             icon: <HiMail className="w-5 h-5" />,

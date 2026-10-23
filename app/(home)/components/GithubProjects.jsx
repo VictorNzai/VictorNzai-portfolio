@@ -1,15 +1,15 @@
 "use client"
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaGithub, FaStar, FaCodeBranch, FaExclamationCircle, FaSpinner } from 'react-icons/fa';
+import { FaGithub, FaStar, FaCodeBranch, FaExclamationCircle } from 'react-icons/fa';
 import { HiExternalLink } from 'react-icons/hi';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { config } from '@/config';
 import useSWR from 'swr';
-import { formatDistanceToNow } from 'date-fns';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import SectionBackground from '@/components/ui/section-background';
 
 const containerAnimation = {
     hidden: { opacity: 0 },
@@ -41,7 +41,6 @@ const languageColors = {
 };
 
 const ITEMS_PER_PAGE = 6;
-const GITHUB_API_URL = `https://api.github.com/users/${config.social.github}/repos`;
 
 const getProjectSize = (index) => {
     const sizes = [
@@ -59,7 +58,7 @@ const fetcher = async (url) => {
     const res = await fetch(url);
 
     if (!res.ok) {
-        const errorData = await res.json();
+        const errorData = await res.json().catch(() => ({}));
         const error = new Error('Failed to fetch GitHub projects');
         error.info = errorData.message;
         error.status = res.status;
@@ -68,6 +67,7 @@ const fetcher = async (url) => {
 
     return res.json();
 };
+
 
 const ProjectSkeleton = () => (
     <div className="rounded-xl sm:rounded-2xl bg-black border-white/30 border p-3 sm:p-4 md:p-5 min-h-[120px] sm:min-h-[140px] h-full w-full">
@@ -93,8 +93,7 @@ const ErrorAlert = ({ error, onRetry }) => (
         <FaExclamationCircle className="w-4 h-4" />
         <AlertDescription className="flex items-center justify-between">
             <span>
-                Failed to load projects. Please try again later.
-                Rate limit exceeded
+                Couldn&apos;t load projects. Check your connection and try again.
             </span>
             <Button
                 variant="outline"
@@ -230,53 +229,31 @@ const ProjectCard = ({ project, size }) => {
 
 const GithubProjects = () => {
     const [page, setPage] = React.useState(1);
-    const [isLoadingMore, setIsLoadingMore] = React.useState(false);
 
-    const { data, error, isLoading, mutate: revalidateData } = useSWR(
-        `${GITHUB_API_URL}?sort=updated&per_page=${ITEMS_PER_PAGE * page}`,
+    const { data, error, isLoading, isValidating, mutate: revalidateData } = useSWR(
+        '/api/github',
         fetcher,
         {
             revalidateOnFocus: false,
-            refreshInterval: 300000,
             shouldRetryOnError: false,
         }
     );
 
-    const projects = React.useMemo(() => {
-        if (!data) return [];
-        const filtered = data
-            .filter(project => 
-                !project.fork && 
-                !project.private && 
-                (project.name.toLowerCase().includes('portfolio') || 
-                 (project.topics && project.topics.some(topic => topic.toLowerCase().includes('portfolio'))))
-            )
-            .sort((a, b) => b.stargazers_count - a.stargazers_count)
-            .slice(0, ITEMS_PER_PAGE * page);
-        
-        return filtered.map((project, index) => ({
-            ...project,
-            size: getProjectSize(index)
-        }));
-    }, [data, page]);
+    const featured = data ?? [];
 
-    const handleRetry = async () => {
-        try {
-            setIsLoadingMore(true);
-            await revalidateData();
-        } catch (err) {
-            console.error('Error retrying fetch:', err);
-        } finally {
-            setIsLoadingMore(false);
-        }
-    };
+    const projects = featured
+        .slice(0, ITEMS_PER_PAGE * page)
+        .map((project, index) => ({ ...project, size: getProjectSize(index) }));
+
+    const handleRetry = () => revalidateData();
 
     const loadMore = () => {
         setPage(prev => prev + 1);
     };
 
     return (
-        <section className="py-20 relative">
+        <section className="py-20 relative isolate">
+            <SectionBackground src="/backgrounds/ascii.webp" opacity="opacity-50" />
             <div className="w-full">
                 <div className="container mx-auto px-4 sm:px-6 md:px-8">
                     <div className="space-y-8 sm:space-y-12">
@@ -287,7 +264,7 @@ const GithubProjects = () => {
                                 className="inline-flex items-center space-x-2 bg-secondary/10 border-[1.8px] border-zinc-900/70 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-primary backdrop-blur-sm shadow-lg"
                             >
                                 <FaGithub className="w-4 h-4 sm:w-5 sm:h-5" />
-                                <span className="text-xs sm:text-sm font-semibold">Latest Github Projects</span>
+                                <span className="text-xs sm:text-sm font-semibold">Featured GitHub Projects</span>
                             </motion.div>
 
                             <motion.h2
@@ -304,7 +281,7 @@ const GithubProjects = () => {
                                 transition={{ delay: 0.2 }}
                                 className="text-base sm:text-lg text-muted-foreground px-4"
                             >
-                                Check out my public portfolio projects on Github
+                                Check out my public projects on GitHub
                             </motion.p>
                         </div>
 
@@ -314,7 +291,7 @@ const GithubProjects = () => {
                         animate="show"
                         className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 auto-rows-fr gap-3 sm:gap-4 w-full max-w-6xl mx-auto"
                     >
-                        {isLoading ? (
+                        {isLoading || (error && isValidating) ? (
                             Array(ITEMS_PER_PAGE).fill(0).map((_, index) => (
                                 <div key={index} className={getProjectSize(index)}>
                                     <ProjectSkeleton />
@@ -322,6 +299,10 @@ const GithubProjects = () => {
                             ))
                         ) : error ? (
                             <ErrorAlert error={error} onRetry={handleRetry} />
+                        ) : projects.length === 0 ? (
+                            <p className="col-span-full text-center text-sm text-muted-foreground">
+                                No public projects to show yet.
+                            </p>
                         ) : (
                             projects.map((project) => (
                                 <ProjectCard key={project.id} project={project} size={project.size} />
@@ -330,21 +311,13 @@ const GithubProjects = () => {
                     </motion.div>
 
                     <div className="flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-4 mt-8 sm:mt-0">
-                        {!error && data?.length > projects.length && (
+                        {!error && featured.length > projects.length && (
                             <Button
                                 variant="outline"
                                 onClick={loadMore}
-                                disabled={isLoadingMore}
                                 className="rounded-full px-5 py-5 sm:px-6 sm:py-6 text-sm sm:text-base w-full sm:w-auto"
                             >
-                                {isLoadingMore ? (
-                                    <>
-                                        <FaSpinner className="w-4 h-4 mr-2 animate-spin" />
-                                        Loading...
-                                    </>
-                                ) : (
-                                    'Load More Projects'
-                                )}
+                                Load More Projects
                             </Button>
                         )}
 

@@ -1,10 +1,14 @@
 "use client";
-import React, { useRef } from "react";
+import React from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useForm } from "react-hook-form";
 import emailjs from "@emailjs/browser";
+import { toast } from "sonner";
+import { config } from "@/config";
+
+const email = config.contactInfo.find((info) => info.label === "Email")?.value;
 
 const ContactForm = ({ onSubmit }) => {
   const {
@@ -14,23 +18,29 @@ const ContactForm = ({ onSubmit }) => {
     formState: { errors, isSubmitting },
   } = useForm();
 
-  const formRef = useRef();
-//   console.log(`env : ${process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID}`)
-
-  const onSubmitHandler = async (data) => {
-    await onSubmit(data);
-    await emailjs.sendForm(
-      process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
-      process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
-      formRef.current,
-      process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
-    );
+  // Only report success once EmailJS has actually accepted the message.
+  // react-hook-form passes the submit event; its target is the <form> (currentTarget is cleared after validation).
+  const onSubmitHandler = async (data, event) => {
+    try {
+      await emailjs.sendForm(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
+        event.target,
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
+      );
+    } catch (error) {
+      console.error("Contact form send failed:", error);
+      // Keep the visitor's text in the form so they can retry.
+      toast.error(`Your message didn't send. Please try again, or email me at ${email}.`);
+      return;
+    }
 
     reset();
+    await onSubmit(data);
   };
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit(onSubmitHandler)} className="space-y-6">
+    <form onSubmit={handleSubmit(onSubmitHandler)} className="space-y-6">
       <div className="space-y-4">
         {/* Name and Email in a 2-column grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -43,7 +53,7 @@ const ContactForm = ({ onSubmit }) => {
               id="name"
               type="text"
               name="name"
-              placeholder="Victor"
+              placeholder="Your name"
               className="rounded-lg border-primary/20 w-full"
             />
             {errors.name && (
@@ -68,7 +78,7 @@ const ContactForm = ({ onSubmit }) => {
               id="email"
               type="email"
               name="email"
-              placeholder="victormusembi5@gmail.com"
+              placeholder="you@example.com"
               className="rounded-lg border-primary/20 w-full"
             />
             {errors.email && (

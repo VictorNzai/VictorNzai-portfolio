@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { BackgroundPresets } from '@/components/ui/background-effects';
 import { motion } from 'framer-motion';
 import SkillsShowcase from './SkillsShowcase';
+import SectionBackground from '@/components/ui/section-background';
 
 const containerAnimation = {
   hidden: { opacity: 0 },
@@ -46,22 +47,25 @@ const textAnimation = {
 
 const HeroSection = () => {
   return (
-    <section className="min-h-[calc(100vh-140px)] flex items-center justify-center relative">
+    <section className="min-h-[calc(100vh-140px)] flex flex-col items-center justify-center relative overflow-hidden">
       <BackgroundPresets.Minimal />
 
+      {/* The background image sits behind the intro only, not the tech stack below it. */}
+      <div className="relative isolate w-full pt-12 pb-20 md:pt-16 md:pb-56">
+      <SectionBackground src="/backgrounds/surrealis-3.webp" className="object-top" priority />
       <div className="container mx-auto px-6">
         <motion.div
           variants={containerAnimation}
           initial="hidden"
           animate="show"
-          className="max-w-3xl mx-auto text-center space-y-8 relative"
+          className="max-w-3xl mx-auto text-center space-y-8 relative [text-shadow:0_2px_16px_rgba(0,0,0,0.65)]"
         >
           <motion.div
             variants={itemAnimation}
             className="inline-flex items-center space-x-2 bg-secondary/10 border-[1.8px] border-zinc-900/70 px-4 py-2 rounded-full text-primary backdrop-blur-sm"
           >
             <HiCode className="w-5 h-5" />
-            <span className="text-sm font-medium">Frontend Lead · Open to Remote</span>
+            <span className="text-sm font-medium">Full Stack Engineer · Open to Remote</span>
           </motion.div>
 
           <div className="space-y-4">
@@ -88,10 +92,11 @@ const HeroSection = () => {
             variants={itemAnimation}
             className="text-base sm:text-md text-muted-foreground leading-relaxed max-w-2xl mx-auto"
           >
-            Frontend Engineering Lead with experience shipping across healthcare,
-            logistics, and fintech. I own the full frontend lifecycle — from
-            architecture and API integration to team leadership and production
-            delivery. Currently building at Syntahub and Foundly Inc.
+            Full stack engineer in Nairobi with a frontend focus. I&apos;ve shipped
+            real-time fleet tracking, a multi-tenant POS, an 8-app advertising
+            platform and a lost-and-found platform for institutions, taking each
+            from architecture to tested production releases. Currently on the
+            founding engineering team at Foundly Inc.
           </motion.p>
 
           <motion.div
@@ -121,6 +126,10 @@ const HeroSection = () => {
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl" />
           </motion.div>
         </motion.div>
+      </div>
+      </div>
+
+      <div className="container mx-auto px-6">
         <SkillsShowcase />
       </div>
     </section>

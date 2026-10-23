@@ -14,15 +14,22 @@ const geistSans = localFont({
   weight: "100 900",
 });
 
+const siteName = "Victor's Portfolio";
+const description = "Full stack engineer in Nairobi with a frontend focus. I build products people depend on, from real-time fleet tracking and multi-tenant POS to lost-and-found platforms.";
+
 export const metadata = {
-  title: "Victor\'s Portfolio",
+  // Pages set their own title; it renders as "Projects | Victor's Portfolio".
+  title: { default: siteName, template: `%s | ${siteName}` },
   icons:{
-icon: "/logo.png"
+icon: "/logo.svg"
   },
-  description: "I build elegant interfaces and powerful backend systems—turning ideas into fast, scalable, production-ready products.",
-  keywords: "fullstack developer,backend developer, frontend developer, web development, JavaScript,JS, C#, CSharp, React, Node.js, portfolio",
-  author: "Victor Musembi",
+  description,
+  keywords: "full stack engineer, frontend engineer, React, Next.js, TypeScript, TailwindCSS, Node.js, Nairobi, portfolio",
+  authors: [{ name: "Victor Musembi" }],
   robots: "index, follow",
+  // Link previews on LinkedIn, WhatsApp, X, Slack, etc.
+  openGraph: { title: siteName, description, siteName, type: "website", locale: "en_KE" },
+  twitter: { card: "summary", title: siteName, description },
 };
 
 export default function RootLayout({ children }) {

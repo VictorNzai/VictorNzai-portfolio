@@ -6,17 +6,12 @@ import BackgroundEffects from '@/components/ui/background-effects';
 import ContactForm from './components/ContactForm';
 import { toast } from 'sonner';
 import { config } from '@/config';
+import SectionBackground from '@/components/ui/section-background';
 
 const ContactPage = () => {
-    const handleSubmit = async (formData) => {
-        try {
-            console.log('Form submitted:', formData);
-
-            toast.success("Thank you for your message. I'll get back to you soon.");
-        } catch (error) {
-            console.error('Error submitting form:', error);
-            toast.error("Something went wrong. Please try again later.");
-        }
+    // Called by ContactForm only after the message was actually sent.
+    const handleSubmit = () => {
+        toast.success("Thank you for your message. I'll get back to you soon.");
     };
 
     const contactInfo = config.contactInfo;
@@ -25,7 +20,8 @@ const ContactPage = () => {
 
 
     return (
-        <section className="relative flex items-center justify-center py-6" id="contact">
+        <section className="relative isolate flex items-center justify-center py-6" id="contact">
+            <SectionBackground src="/backgrounds/nocturne.webp" opacity="opacity-40" />
             <BackgroundEffects
                 variant="corners"
                 colors={{ first: "secondary", second: "secondary" }}
@@ -40,9 +36,9 @@ const ContactPage = () => {
                     transition={{ duration: 0.5 }}
                     className="text-center space-y-4 mb-12 sm:mb-16 w-full"
                 >
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-primary">
+                    <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-primary">
                         Get In Touch
-                    </h2>
+                    </h1>
                     <p className="text-muted-foreground max-w-xl mx-auto text-sm sm:text-base px-4">
                         Have a project in mind? Looking to collaborate? Drop me a message,
                         and let's create something amazing together.
@@ -79,7 +75,7 @@ const ContactPage = () => {
                                         {info.link ? (
                                             <a
                                                 href={info.link}
-                                                target="_blank"
+                                                target={info.link.startsWith("mailto:") ? undefined : "_blank"}
                                                 rel="noopener noreferrer"
                                                 className="text-sm sm:text-base text-primary hover:underline break-words"
                                             >

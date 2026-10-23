@@ -15,9 +15,9 @@ const SectionTitle = () => (
 
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
             <div className="space-y-4 max-w-2xl">
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-primary tracking-tight">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-primary tracking-tight">
                     Featured Work & Projects
-                </h2>
+                </h1>
                 <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
                     A curated selection of my professional work and personal projects,
                     showcasing expertise in{' '}
