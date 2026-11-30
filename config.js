@@ -46,6 +46,16 @@ export const config = {
             demo: null
         },
         {
+            id: 6,
+            title: "Rythm Folio — Photobook Editor for Urban Rythm",
+            description:
+                "A multi-page photobook canvas editor for Urban Rythm, a Nairobi-based personalised gifting brand. Customers arrange photos on A4 pages using curated editorial collage templates, then export a print-ready CMYK PDF. Includes auto-built books, shareable previews, Google Photos import, checkout with Pesapal payments, a customer dashboard, and an MCP server so Claude can build and order books.",
+            image: "/projects/project-6.jpg",
+            technologies: ["Next.js", "TypeScript", "TailwindCSS", "Playwright", "Sentry", "Vercel"],
+            github: null,
+            demo: "https://rythm-folio.vercel.app/"
+        },
+        {
             id: 3,
             title: "FoodShare Nairobi — Food Donation Platform",
             description:
