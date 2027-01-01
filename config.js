@@ -83,9 +83,8 @@ export const config = {
                 "Shows when each fruit is in season across Kenya's 47 counties, so people can plan when to buy, plant and sell. Combines government market prices with rainfall data, estimates seasons from several years of prices, and shows the source and date behind its figures. Works in English and Kiswahili, and is built for phones on patchy data.",
             image: "/projects/project-9.webp",
             technologies: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "TailwindCSS", "Playwright"],
-            // Add https://msimu-tan.vercel.app/ here once the KAMIS data licence is confirmed.
             github: null,
-            demo: null
+            demo: "https://msimu-tan.vercel.app/"
         },
         {
             id: 3,
@@ -122,6 +121,7 @@ export const config = {
         {
             id: 1,
             title: "Marketing OS",
+            result: "3rd place",
             event: "The Crucible 2026, Inter-Universities Marketing Competition",
             date: "September – November 2026",
             role: "Lead developer, team of two (The Underdogs)",

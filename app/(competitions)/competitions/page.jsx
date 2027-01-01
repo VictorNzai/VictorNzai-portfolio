@@ -32,6 +32,9 @@ const CompetitionsPage = () => (
                         />
 
                         <header className="space-y-2">
+                            {entry.result && (
+                                <p className="w-fit rounded-full bg-primary px-3 py-1 text-sm font-semibold text-primary-foreground">{entry.result}</p>
+                            )}
                             <h2 className="text-2xl sm:text-3xl font-bold text-primary tracking-tight">{entry.title}</h2>
                             <p className="text-base text-primary/90">{entry.event}</p>
                             <p className="text-sm text-muted-foreground">{entry.date} · {entry.role}</p>
