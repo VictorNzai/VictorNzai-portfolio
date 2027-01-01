@@ -125,6 +125,9 @@ export const config = {
             event: "The Crucible 2026, Inter-Universities Marketing Competition",
             date: "September – November 2026",
             role: "Lead developer, team of two (The Underdogs)",
+            team: [
+                { name: "Ryan Moturi", href: "https://www.linkedin.com/in/ryan-moturi-onkoba-828a39283/" },
+            ],
             image: "/projects/competition-1.webp",
             imageAlt: "Marketing OS campaign board, with campaigns moving through stages from Plan to Measure",
             brief:
@@ -149,6 +152,10 @@ export const config = {
             event: "JengaSec 2026, Strathmore University",
             date: "14 – 16 October 2026",
             role: "Application Red track, Team Jaguar",
+            team: [
+                { name: "Sharlet Kirui", href: "https://www.linkedin.com/in/sharlet-kirui-12bb3029b/" },
+                { name: "Quinta Mellisa", href: "https://www.linkedin.com/in/quinta-mellisa-93a384310/" },
+            ],
             brief:
                 "A live attack-and-defence competition built around a fictional bank. Our track was given one of the bank's applications and had to find weaknesses in it, within strict rules on what could be touched.",
             solution:
@@ -168,6 +175,9 @@ export const config = {
             title: "Predicting who is falling behind financially",
             event: "DataSprint 2026, Strathmore Data Community",
             date: "June 2026",
+            team: [
+                { name: "Michelle Chambira", href: "https://www.linkedin.com/in/michelle-chambira/" },
+            ],
             image: "/projects/competition-3.webp",
             imageSize: [1200, 840],
             imageAlt: "Stacked bar chart. About 64% of adults who went short of food said their finances had worsened, against about 44% of those who had not",

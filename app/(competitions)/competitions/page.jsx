@@ -40,6 +40,15 @@ const CompetitionsPage = () => (
                             <h2 className="text-2xl sm:text-3xl font-bold text-primary tracking-tight">{entry.title}</h2>
                             <p className="text-base text-primary/90">{entry.event}</p>
                             <p className="text-sm text-muted-foreground">{[entry.date, entry.role].filter(Boolean).join(' · ')}</p>
+                            <p className="text-sm text-muted-foreground">
+                                With{' '}
+                                {entry.team.map((mate, i) => (
+                                    <span key={mate.href}>
+                                        {i > 0 && ' and '}
+                                        <a href={mate.href} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:no-underline">{mate.name}</a>
+                                    </span>
+                                ))}
+                            </p>
                         </header>
 
                         <div className="grid gap-8 md:grid-cols-2">
