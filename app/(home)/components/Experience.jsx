@@ -34,6 +34,25 @@ const getLinkIcon = (label) => {
     return <HiExternalLink className="w-3.5 h-3.5" />;
 };
 
+// "FleetOS: Built..." links "FleetOS" when the experience lists it in productLinks.
+const Responsibility = ({ text, productLinks = {} }) => {
+    const product = Object.keys(productLinks).find((name) => text.startsWith(`${name}:`));
+    if (!product) return <span>{text}</span>;
+    return (
+        <span>
+            <a
+                href={productLinks[product]}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white transition-colors duration-200"
+            >
+                {product}
+            </a>
+            {text.slice(product.length)}
+        </span>
+    );
+};
+
 const ExperienceSection = () => {
     const experiences = config.experiences || [];
 
@@ -157,7 +176,7 @@ const ExperienceSection = () => {
                                                         {exp.responsibilities.map((responsibility, idx) => (
                                                             <li key={idx} className="flex items-start gap-2 text-sm text-white/70">
                                                                 <span className="text-white/40 mt-1.5">▸</span>
-                                                                <span>{responsibility}</span>
+                                                                <Responsibility text={responsibility} productLinks={exp.productLinks} />
                                                             </li>
                                                         ))}
                                                     </ul>

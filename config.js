@@ -59,7 +59,7 @@ export const config = {
             id: 7,
             title: "JobGuard — Fake Job Ad Detector",
             description:
-                "A web app that checks a pasted job ad or link and returns a fraud score, the words that raised it, and the warning signs behind it. Trained a stacked ensemble (Naive Bayes, Logistic Regression, Random Forest, Gradient Boosting) on the 17,880-ad EMSCAD dataset, where under 5% of ads are fake. On 2,640 held-out ads it reached 90% precision and 79% recall. A rule layer covers local scams the data predates, such as registration fees paid over M-Pesa.",
+                "A web app that checks a pasted job ad or link and returns a fraud score, the words that raised it, and the warning signs behind it. Trained a stacked ensemble (Naive Bayes, Logistic Regression, Random Forest, Gradient Boosting) on the 17,880-ad EMSCAD dataset, where under 5% of ads are fake. On 2,640 held-out ads with full details it reached 90% precision and 79% recall. A rule layer covers local scams the data predates, such as registration fees paid over M-Pesa.",
             image: "/projects/project-7.webp",
             technologies: ["Python", "scikit-learn", "pandas", "Streamlit"],
             github: "https://github.com/VictorNzai/JobGuard",
@@ -69,12 +69,11 @@ export const config = {
             id: 8,
             title: "Kalpha — X-Ray Baggage Detector",
             description:
-                "A learning project, not a screening tool: a CenterNet-style object detector written from scratch in PyTorch and trained from random weights to find 12 kinds of prohibited item in X-ray scans. On 18,220 unseen PIDray test scans it scored 50.0 AP, against 59.7 for the pretrained FCOS model I benchmarked it with. It still misses most guns, and the write-up looks into why.",
+                "A learning project, not a screening tool: a CenterNet-style object detector written from scratch in PyTorch and trained from random weights to find 12 kinds of prohibited item in X-ray scans. On 18,220 unseen PIDray test scans it scored 50.0 AP, against 59.7 for the pretrained FCOS model I benchmarked it with. It still misses most guns.",
             image: "/projects/project-8.webp",
             technologies: ["Python", "PyTorch", "torchvision", "Gradio"],
-            // Code and demo stay private until the PIDray authors confirm their terms.
             github: null,
-            demo: null
+            demo: "https://huggingface.co/spaces/VictorMnz/kalpha"
         },
         {
             id: 9,
@@ -126,7 +125,7 @@ export const config = {
             bgClass: "bg-blue-500/10",
             iconClass: "text-blue-500",
             skills: [
-                { name: "Next.js 15", level: "Advanced", hot: true },
+                { name: "Next.js", level: "Advanced", hot: true },
                 { name: "React", level: "Advanced" },
                 { name: "TailwindCSS", level: "Expert" },
                 { name: "JavaScript", level: "Advanced" },
@@ -239,6 +238,11 @@ export const config = {
                 "POS: Migrated frontend authentication from bearer tokens to cookie sessions with CSRF protection across every API client, route guard and OAuth flow",
                 "POS: Delivered analytics dashboards on a widget registry, the audit log, settings and receipt designer, and the marketing site redesign with demo booking, supported by Lighthouse performance audits",
             ],
+            // Lines above that start with "<name>:" get that name linked.
+            productLinks: {
+                FleetOS: "https://fleet.sazara.co.ke/",
+                POS: "https://pos.sazara.co.ke/",
+            },
             technologies: ["React", "TypeScript", "MapLibre GL", "WebSockets", "Django", "Radix UI", "dnd-kit"],
             links: [
                 { label: "LinkedIn", href: "https://www.linkedin.com/company/synthahub/" },
