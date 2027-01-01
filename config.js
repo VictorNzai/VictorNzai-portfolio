@@ -21,6 +21,7 @@ export const config = {
     ],
     NAV_ITEMS: [
         { href: '/projects', label: 'Projects' },
+        { href: '/competitions', label: 'Competitions' },
         { href: '/contact', label: 'Contact' }
     ],
     projects: [
@@ -94,7 +95,7 @@ export const config = {
             image: "/projects/project-1.webp",
             technologies: ["Next.js", "TypeScript", "PostgreSQL", "Neon", "Drizzle ORM", "Zod", "Vitest"],
             github: "https://github.com/VictorNzai/FoodShare-Nairobi",
-            demo: "https://foodshare-nairobi.vercel.app/charity"
+            demo: "https://foodshare-nairobi.vercel.app/"
         },
         {
             id: 4,
@@ -115,6 +116,31 @@ export const config = {
             technologies: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
             github: "https://github.com/VictorNzai/Recipe-Website",
             demo: "https://culinaryhaven.vercel.app/"
+        },
+    ],
+    competitions: [
+        {
+            id: 1,
+            title: "Marketing OS",
+            event: "The Crucible 2026, Inter-Universities Marketing Competition",
+            date: "September – November 2026",
+            role: "Lead developer, team of two (The Underdogs)",
+            image: "/projects/competition-1.webp",
+            imageAlt: "Marketing OS campaign board, with campaigns moving through stages from Plan to Measure",
+            brief:
+                "Design an automated marketing operating system for Naivas, the Kenyan supermarket chain and the competition's official partner. It had to connect three marketing departments, their stores and outside agencies, and come with a rollout plan, costs, governance and a way to measure success.",
+            solution:
+                "We proposed a layer on top of the tools a retailer already pays for, and I built it as a working prototype. Every campaign gets one record and one ID that follows it from plan to results, so head office can see a late approval or an empty shelf while there is still time to fix it.",
+            highlights: [
+                "Seven campaign stages with owners, deadlines and gates: a campaign can't move on until what it needs is in place, and the app says what is missing",
+                "A store pack for each branch, showing what goes where and when, with problems reported straight back to a named person",
+                "Approval queues with time limits, stand-ins for absent approvers and an audit log",
+                "A leadership dashboard where every number links back to its campaign",
+                "An investment case with a gated rollout: quick wins, a ten-store pilot, then national scale",
+            ],
+            technologies: ["Next.js", "TypeScript", "TailwindCSS"],
+            demo: "https://marketing-os-seven-omega.vercel.app/",
+            note: "Student competition prototype. All data is fictional, and it is not a Naivas product.",
         },
     ],
     skills: [
