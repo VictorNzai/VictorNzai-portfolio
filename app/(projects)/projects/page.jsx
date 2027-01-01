@@ -8,7 +8,7 @@ import { ProjectsList } from './components/ProjectsList';
 const ProjectsPage = () => {
     return (
         <section className="py-16" id="projects">
-            <div className="container mx-auto px-6 md:px-64">
+            <div className="container mx-auto px-6 lg:px-32 xl:px-64">
                 <BackgroundEffects
                     variant="diagonal"
                     colors={{ first: "secondary", second: "secondary" }}

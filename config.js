@@ -49,21 +49,53 @@ export const config = {
             id: 6,
             title: "Rythm Folio — Photobook Editor for Urban Rythm",
             description:
-                "A multi-page photobook canvas editor for Urban Rythm, a Nairobi-based personalised gifting brand. Customers arrange photos on A4 pages using curated editorial collage templates, then export a print-ready CMYK PDF. Includes auto-built books, shareable previews, Google Photos import, checkout with Pesapal payments, a customer dashboard, and an MCP server so Claude can build and order books.",
+                "A multi-page photobook canvas editor for Urban Rythm, a Nairobi-based personalised gifting brand. Customers arrange photos on A4 pages using curated editorial collage templates, then export a print-ready CMYK PDF. Includes auto-built books, shareable previews, Google Photos import, checkout with Paystack payments, a customer dashboard, and an MCP server so Claude can build and order books.",
             image: "/projects/project-6.webp",
             technologies: ["Next.js", "TypeScript", "TailwindCSS", "Playwright", "Sentry", "Vercel"],
             github: null,
             demo: "https://rythm-folio.vercel.app/"
         },
         {
+            id: 7,
+            title: "JobGuard — Fake Job Ad Detector",
+            description:
+                "A web app that checks a pasted job ad or link and returns a fraud score, the words that raised it, and the warning signs behind it. Trained a stacked ensemble (Naive Bayes, Logistic Regression, Random Forest, Gradient Boosting) on the 17,880-ad EMSCAD dataset, where under 5% of ads are fake. On 2,640 held-out ads it reached 90% precision and 79% recall. A rule layer covers local scams the data predates, such as registration fees paid over M-Pesa.",
+            image: "/projects/project-7.webp",
+            technologies: ["Python", "scikit-learn", "pandas", "Streamlit"],
+            github: "https://github.com/VictorNzai/JobGuard",
+            demo: "https://jobguard-ai.streamlit.app/"
+        },
+        {
+            id: 8,
+            title: "Kalpha — X-Ray Baggage Detector",
+            description:
+                "A learning project, not a screening tool: a CenterNet-style object detector written from scratch in PyTorch and trained from random weights to find 12 kinds of prohibited item in X-ray scans. On 18,220 unseen PIDray test scans it scored 50.0 AP, against 59.7 for the pretrained FCOS model I benchmarked it with. It still misses most guns, and the write-up looks into why.",
+            image: "/projects/project-8.webp",
+            technologies: ["Python", "PyTorch", "torchvision", "Gradio"],
+            // Code and demo stay private until the PIDray authors confirm their terms.
+            github: null,
+            demo: null
+        },
+        {
+            id: 9,
+            title: "Msimu — Fruit Seasons and Market Prices in Kenya",
+            description:
+                "Shows when each fruit is in season across Kenya's 47 counties, so people can plan when to buy, plant and sell. Combines government market prices with rainfall data, estimates seasons from several years of prices, and shows the source and date behind its figures. Works in English and Kiswahili, and is built for phones on patchy data.",
+            image: "/projects/project-9.webp",
+            technologies: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "TailwindCSS", "Playwright"],
+            // Add https://msimu-tan.vercel.app/ here once the KAMIS data licence is confirmed.
+            github: null,
+            demo: null
+        },
+        {
             id: 3,
             title: "FoodShare Nairobi — Food Donation Platform",
             description:
-                "April 2025 – August 2025. A web-based platform connecting food donors with verified charitable institutions in Nairobi. Led system architecture and core features: Donor, Charity and Admin roles, two-stage verification and an admin dashboard, with bcrypt password hashing, email verification and automated Nodemailer notifications.",
+                "April – August 2025, rebuilt October – December 2026. Connects food donors with verified charities in Nairobi. First led as a team project on Express and static pages, then rebuilt as one Next.js and TypeScript app on Neon Postgres, with server-side sessions, private document storage and an admin audit log. Donors can offer food to one charity or all of them, repeat donations weekly and pledge part of a request; charities confirm collection with a pickup code.",
             image: "/projects/project-1.webp",
-            technologies: ["Node.js", "Express", "Docker", "Nodemailer", "PostgreSQL", "Postman"],
+            technologies: ["Next.js", "TypeScript", "PostgreSQL", "Neon", "Drizzle ORM", "Zod", "Vitest"],
             github: "https://github.com/VictorNzai/FoodShare-Nairobi",
-            demo: "https://foodsharenairobi.netlify.app/"
+            demo: "https://foodshare-nairobi.vercel.app/charity"
         },
         {
             id: 4,

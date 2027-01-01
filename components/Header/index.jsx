@@ -145,7 +145,7 @@ const Header = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
             >
-                <div className="container mx-auto flex items-center justify-between md:px-64 px-4 sm:px-6">
+                <div className="container mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-32 xl:px-64">
                     <Logo />
                     <Navigation />
                     <div className="hidden md:block">
