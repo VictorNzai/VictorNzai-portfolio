@@ -19,17 +19,19 @@ const CompetitionsPage = () => (
             </div>
 
             <div className="space-y-20">
-                {config.competitions.map((entry) => (
+                {config.competitions.map((entry, index) => (
                     <article key={entry.id} className="space-y-8">
-                        <Image
-                            src={entry.image}
-                            alt={entry.imageAlt}
-                            width={1600}
-                            height={900}
-                            sizes="(min-width: 1280px) 768px, 100vw"
-                            className="w-full h-auto rounded-xl border border-white/10"
-                            priority
-                        />
+                        {entry.image && (
+                            <Image
+                                src={entry.image}
+                                alt={entry.imageAlt}
+                                width={entry.imageSize?.[0] ?? 1600}
+                                height={entry.imageSize?.[1] ?? 900}
+                                sizes="(min-width: 1280px) 768px, 100vw"
+                                className="w-full h-auto rounded-xl border border-white/10"
+                                priority={index === 0}
+                            />
+                        )}
 
                         <header className="space-y-2">
                             {entry.result && (
@@ -37,7 +39,7 @@ const CompetitionsPage = () => (
                             )}
                             <h2 className="text-2xl sm:text-3xl font-bold text-primary tracking-tight">{entry.title}</h2>
                             <p className="text-base text-primary/90">{entry.event}</p>
-                            <p className="text-sm text-muted-foreground">{entry.date} · {entry.role}</p>
+                            <p className="text-sm text-muted-foreground">{[entry.date, entry.role].filter(Boolean).join(' · ')}</p>
                         </header>
 
                         <div className="grid gap-8 md:grid-cols-2">
@@ -52,7 +54,7 @@ const CompetitionsPage = () => (
                         </div>
 
                         <div className="space-y-3">
-                            <h3 className="text-lg font-semibold text-primary">What the prototype does</h3>
+                            <h3 className="text-lg font-semibold text-primary">{entry.highlightsTitle}</h3>
                             <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground leading-relaxed max-w-2xl">
                                 {entry.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
                             </ul>
@@ -65,13 +67,15 @@ const CompetitionsPage = () => (
                         </ul>
 
                         <div className="flex flex-wrap items-center gap-4">
-                            <Button className="rounded-full px-5" asChild>
-                                <a href={entry.demo} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
-                                    Try the prototype
-                                    <FaExternalLinkAlt className="w-3 h-3" aria-hidden="true" />
-                                </a>
-                            </Button>
-                            <p className="text-xs text-muted-foreground">{entry.note}</p>
+                            {entry.link && (
+                                <Button className="rounded-full px-5" asChild>
+                                    <a href={entry.link.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+                                        {entry.link.label}
+                                        <FaExternalLinkAlt className="w-3 h-3" aria-hidden="true" />
+                                    </a>
+                                </Button>
+                            )}
+                            {entry.note && <p className="text-xs text-muted-foreground">{entry.note}</p>}
                         </div>
                     </article>
                 ))}

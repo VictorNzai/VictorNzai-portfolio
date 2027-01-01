@@ -131,6 +131,7 @@ export const config = {
                 "Design an automated marketing operating system for Naivas, the Kenyan supermarket chain and the competition's official partner. It had to connect three marketing departments, their stores and outside agencies, and come with a rollout plan, costs, governance and a way to measure success.",
             solution:
                 "We proposed a layer on top of the tools a retailer already pays for, and I built it as a working prototype. Every campaign gets one record and one ID that follows it from plan to results, so head office can see a late approval or an empty shelf while there is still time to fix it.",
+            highlightsTitle: "What the prototype does",
             highlights: [
                 "Seven campaign stages with owners, deadlines and gates: a campaign can't move on until what it needs is in place, and the app says what is missing",
                 "A store pack for each branch, showing what goes where and when, with problems reported straight back to a named person",
@@ -139,8 +140,49 @@ export const config = {
                 "An investment case with a gated rollout: quick wins, a ten-store pilot, then national scale",
             ],
             technologies: ["Next.js", "TypeScript", "TailwindCSS"],
-            demo: "https://marketing-os-seven-omega.vercel.app/",
+            link: { label: "Try the prototype", href: "https://marketing-os-seven-omega.vercel.app/" },
             note: "Student competition prototype. All data is fictional, and it is not a Naivas product.",
+        },
+        {
+            id: 2,
+            title: "Testing a bank's back-office portal",
+            event: "JengaSec 2026, Strathmore University",
+            date: "14 – 16 October 2026",
+            role: "Application Red track, Team Jaguar",
+            brief:
+                "A live attack-and-defence competition built around a fictional bank. Our track was given one of the bank's applications and had to find weaknesses in it, within strict rules on what could be touched.",
+            solution:
+                "We tested the staff back-office portal by hand, looking at how it handled logins and what it revealed to someone who hadn't signed in. We then wrote up each weakness so the team that built it could reproduce it and fix it.",
+            highlightsTitle: "How we worked",
+            highlights: [
+                "Mapped the application before testing anything",
+                "Ran the main login test with and without the bypass, to show the weakness was real",
+                "Reported each one with evidence, a severity rating and a recommended fix",
+                "Stayed in scope, with no automated scanners or denial-of-service techniques",
+            ],
+            technologies: ["Web application security", "API testing", "curl", "Bash"],
+            note: "Authorised testing on a competition system. The findings themselves are left out.",
+        },
+        {
+            id: 3,
+            title: "Predicting who is falling behind financially",
+            event: "DataSprint 2026, Strathmore Data Community",
+            date: "June 2026",
+            image: "/projects/competition-3.webp",
+            imageSize: [1200, 840],
+            imageAlt: "Stacked bar chart. About 64% of adults who went short of food said their finances had worsened, against about 44% of those who had not",
+            brief:
+                "Use the 2024 FinAccess survey of 20,871 Kenyans to predict whether a person's finances improved, stayed the same or worsened, then say what policymakers, banks and NGOs should do about it.",
+            solution:
+                "We cleaned the data down to 19,745 adults, compared several models and looked at what drove the best one. Going short of food, struggling with everyday costs, debt stress and sudden shocks were the strongest signs of decline, often more telling than income.",
+            highlightsTitle: "How it turned out",
+            highlights: [
+                "A tuned XGBoost model scored 0.53 weighted F1 on held-out data, against 0.38 for always guessing the most common answer",
+                "It is better at spotting people whose finances worsened than those whose finances improved, so it suits finding broad patterns, not judging individuals",
+                "We recommended putting food security, debt support and insurance against shocks ahead of income alone",
+            ],
+            technologies: ["Python", "pandas", "scikit-learn", "XGBoost", "LightGBM", "SHAP"],
+            link: { label: "View the code", href: "https://github.com/VictorNzai/DataSprint" },
         },
     ],
     skills: [
